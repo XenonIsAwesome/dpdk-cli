@@ -31,3 +31,6 @@ DRIVERCTL_EXEC_NAME = "driverctl"
 
 # Installtion packages
 REQUIRED_PACKAGES = ["dpdk", "dpdk-dev", "driverctl"]
+
+# dry run
+DEFAULT_DRY_RUN_MODE = False

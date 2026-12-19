@@ -3,9 +3,12 @@ import logging
 import sys
 
 from dpdk_cli.commands import register_subparsers
+from dpdk_cli.consts import DEFAULT_DRY_RUN_MODE
 
 
 def main():
+    global DEFAULT_DRY_RUN_MODE
+
     parser = argparse.ArgumentParser(
         prog="dpdk",
         description="DPDK CLI - Manage DPDK resources",
@@ -18,6 +21,8 @@ def main():
     register_subparsers(subparsers)
 
     args = parser.parse_args()
+
+    DEFAULT_DRY_RUN_MODE = args.dry_run
 
     if not args.command:
         parser.print_help()
